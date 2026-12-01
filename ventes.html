@@ -268,31 +268,40 @@ svg text{fill:var(--muted);font-family:var(--body);font-size:11px}
       var a = state.aliases[p.toLowerCase()]; return a || p;
     });
   }
-  // Regroupe les noms par prénom (premier mot) et garde la forme la plus complète.
+  // Clé « sonore » d'un nom : sans accents, espaces ni tirets, z→s, y→i, ph→f, lettres doublées simplifiées
+  // (« Elizabeth LeMoal » = « Elisabeth Le Moal », « Mathonnet » = « Matonet »…)
+  function snd(s){ return fold(s).replace(/[^a-z]/g, '').replace(/ph/g, 'f').replace(/z/g, 's').replace(/y/g, 'i').replace(/h/g, '').replace(/(.)\1+/g, '$1'); }
+  // Regroupe les variantes d'un même vendeur et garde la forme la plus complète.
   function canonMap(names){
-    var best = {}, map = {}, sets = {}, same = {};
-    // « Mathonnet Jana » = « Jana Mathonnet » : mêmes mots dans un autre ordre → même vendeur
-    // (on garde l'ordre le plus fréquent, à défaut celui où le prénom vient en premier)
-    var cnt = {}; names.forEach(function(n){ cnt[n] = (cnt[n] || 0) + 1; });
-    names.forEach(function(n){
-      var w = fold(n).split(' '); if (w.length < 2) return;
-      var k = w.slice().sort().join(' '), cur = sets[k];
-      if (!cur) { sets[k] = n; return; }
-      if (cur !== n && (cnt[n] > cnt[cur])) sets[k] = n;
+    var map = {}, cnt = {}, order = [], par = {};
+    names.forEach(function(n){ if (!(n in cnt)) { cnt[n] = 0; order.push(n); } cnt[n]++; });
+    function find(n){ while (par[n] !== n) n = par[n] = par[par[n]]; return n; }
+    function join(a, b){ a = find(a); b = find(b); if (a !== b) par[b] = a; }
+    var real = order.filter(function(n){ return n !== 'Non renseigné' && !isAlias(n); });
+    real.forEach(function(n){ par[n] = n; });
+    // 1) mêmes lettres (ordre des mots, espaces, accents, orthographe proche) → même vendeur
+    var byKey = {};
+    real.forEach(function(n){
+      var w = fold(n).split(' ');
+      [snd(n), w.length > 1 ? w.slice().sort().map(snd).join(' ') : null].forEach(function(k){
+        if (!k) return; if (byKey[k]) join(byKey[k], n); else byKey[k] = n;
+      });
     });
-    names = names.map(function(n){ var w = fold(n).split(' '); if (w.length < 2) return n; var r = sets[w.slice().sort().join(' ')]; if (r !== n) same[n] = r; return r; });
-    names.forEach(function(n){
-      if (n === 'Non renseigné' || isAlias(n)) return;
-      var k = fold(n).split(' ')[0];
-      var cur = best[k];
-      if (!cur || n.split(' ').length > cur.split(' ').length) best[k] = n;
+    // 2) un prénom seul (« Marc ») rejoint le nom complet qui commence par ce prénom, s'il n'y en a qu'un
+    var full = {};
+    real.forEach(function(n){ var w = fold(n).split(' '); if (w.length > 1) { var k = snd(w[0]); (full[k] = full[k] || {})[find(n)] = 1; } });
+    real.forEach(function(n){ var w = fold(n).split(' '); if (w.length === 1) { var g = Object.keys(full[snd(w[0])] || {}); if (g.length === 1) join(g[0], n); } });
+    // forme retenue : la plus fréquente, puis la plus complète, puis la première vue
+    var best = {};
+    real.forEach(function(n){
+      var r = find(n), c = best[r];
+      if (!c || cnt[n] > cnt[c] || (cnt[n] === cnt[c] && n.split(' ').length > c.split(' ').length)) best[r] = n;
     });
-    names.forEach(function(n){
-      if (n === 'Non renseigné' || isAlias(n)) { map[n] = n; return; }
-      var b = best[fold(n).split(' ')[0]] || n;
+    order.forEach(function(n){
+      if (!(n in par)) { map[n] = n; return; }
+      var b = best[find(n)];
       map[n] = b === b.toLowerCase() || b === b.toUpperCase() || /\s[a-zà-ÿ]/.test(b) ? title(b) : b;
     });
-    Object.keys(same).forEach(function(n){ map[n] = map[same[n]]; });
     return map;
   }
   function isAlias(n){ for (var k in state.aliases) if (state.aliases[k] === n) return true; return false; }
