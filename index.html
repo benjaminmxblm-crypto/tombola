@@ -218,15 +218,16 @@ section{position:relative;z-index:1;padding-block:56px}
 .foot .share p,.foot .copied{color:#FFFFFF}
 .foot .sbtn{border-color:rgba(255,255,255,.35);background:transparent;color:#FFFFFF}
 .foot .sbtn.wa svg,.foot .sbtn.fb svg{color:#FFFFFF}
-.jackpot.fire{background:linear-gradient(150deg,#E8461C,#8E1410);margin-top:20px}
-.jackpot.fire p{color:#FFE7D6}
+.jackpot.fire{background:var(--card);color:var(--ink);border:3px solid #F26B1D;margin-top:44px;box-shadow:0 10px 30px rgba(242,107,29,.18)}
+.jackpot.fire p{color:var(--muted)}
+.jackpot.fire h3{color:#E04A12}
 .jackpot.fire .photo{object-fit:cover;background:#B8250F}
-.jackpot.fire .tag{background:#FFB020}
+.jackpot.fire .tag{background:#F26B1D;color:#FFFFFF}
 .jackpot.fire .fire-note{font-size:15px}
-.jackpot.fire .sponsor{height:112px;padding:8px 14px;top:22px;right:24px;border-radius:16px}
+.jackpot.fire .fire-note a{color:#E04A12;font-weight:800}
+.jackpot.fire .sponsor{height:112px;padding:8px 14px;top:22px;right:24px;border-radius:16px;box-shadow:0 0 0 2px #F6D2BE}
 .jackpot.fire .sponsor img{max-width:170px}
-@media (max-width:760px){.jackpot.fire .sponsor{height:84px;top:16px;right:16px}}
-.jackpot.fire .fire-note a{color:#FFFFFF;font-weight:800}
+@media (max-width:760px){.jackpot.fire{margin-top:32px}.jackpot.fire .sponsor{height:84px;top:16px;right:16px}}
 .jackpot.has-photo{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
 .jackpot .photo{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;border-radius:18px;background:#FFFFFF;max-width:100%}
 .lot.photo-lot{grid-template-columns:1fr}
