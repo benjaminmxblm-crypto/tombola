@@ -92,18 +92,17 @@ svg text{fill:var(--muted);font-family:var(--body);font-size:11px}
   .stub .ph{font-size:10.5pt;font-weight:800;letter-spacing:.02em}
   .stub .by{font-size:8pt;font-weight:700}
   .stub .ref{font-size:7pt;font-weight:700;color:#444;display:flex;justify-content:space-between}
-  /* Format carnet Bureau Vallée « bloc vendeur 60 × 135 mm » : 6 tickets par A4 paysage */
+  /* Talon seul, comme le talon des carnets Exacompta : 55 × 66 mm, 15 par A4 paysage (5 × 3) */
   @page carnet{size:A4 landscape;margin:0}
-  .sheet.carnet{page:carnet;width:297mm;height:210mm;padding:15mm 13.5mm 0;grid-template-columns:repeat(2,135mm);grid-auto-rows:60mm;column-gap:0}
-  /* Copie du ticket Exacompta 96398 : papier blanc, bande de couleur au bord et à la prédécoupe, numéro gris sur le talon et sur le ticket */
-  .tk{box-sizing:border-box;position:relative;width:135mm;height:60mm;background:#fff;color:#000;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet.carnet{page:carnet;width:297mm;height:210mm;padding:6mm 11mm 0;grid-template-columns:repeat(5,55mm);grid-auto-rows:66mm;column-gap:0}
+  /* Copie du talon : marge blanche de 5 mm (agrafe), bande de couleur de 10 mm, numéro gris en haut */
+  .tk{box-sizing:border-box;position:relative;width:55mm;height:66mm;background:#fff;color:#000;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .cut .tk{outline:0.2mm dashed #bbb;outline-offset:-0.1mm}
-  .tk .band{position:absolute;top:0;bottom:0;width:9mm;background:var(--c)}
-  .tk .perf{position:absolute;top:0;bottom:0;border-left:0.3mm dashed #aaa}
-  .tk .no{position:absolute;font-family:'Courier New',Courier,monospace;font-weight:700;font-size:13pt;color:#555;letter-spacing:.04em}
-  .tk .info{position:absolute;top:21mm;left:11mm;font-family:'Nunito',Arial,sans-serif;font-size:8.5pt;font-weight:700;line-height:1.35;color:#222}
-  .tk .info b{display:block;font-size:10pt;font-weight:800}
-  .tk .info small{display:block;font-size:6.5pt;color:#777;margin-top:1mm}
+  .tk .band{position:absolute;top:0;bottom:0;left:5mm;width:10mm;background:var(--c)}
+  .tk .no{position:absolute;left:17mm;right:0;top:9mm;text-align:center;font-family:'Courier New',Courier,monospace;font-weight:700;font-size:15pt;color:#555;letter-spacing:.04em}
+  .tk .info{position:absolute;top:22mm;left:18mm;right:2.5mm;font-family:'Nunito',Arial,sans-serif;font-size:8pt;font-weight:700;line-height:1.35;color:#222;overflow-wrap:anywhere}
+  .tk .info b{display:block;font-size:9.5pt;font-weight:800;margin-bottom:.5mm}
+  .tk .info small{display:block;font-size:6pt;color:#777;margin-top:1.5mm}
 }
 </style>
 </head>
@@ -206,8 +205,7 @@ svg text{fill:var(--muted);font-family:var(--body);font-size:11px}
         <div class="form-row">
           <button class="primary" type="button" id="print-new" disabled>Imprimer les nouveaux</button>
           <button type="button" id="print-all" disabled>Tout imprimer</button>
-          <label>Format<select id="fmt"><option value="carnet" selected>Comme les carnets (60 × 135 mm, 6 par page)</option><option value="label">Étiquettes Avery L7160 (21 par page)</option></select></label>
-          <label id="talon-wrap">Largeur du talon (mm)<input type="number" id="talon" min="30" max="90" value="50" inputmode="numeric"></label>
+          <label>Format<select id="fmt"><option value="carnet" selected>Talons seuls, comme les carnets (55 × 66 mm, 15 par page)</option><option value="label">Étiquettes Avery L7160 (21 par page)</option></select></label>
           <label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="cut" checked style="min-height:auto">Traits de découpe</label>
         </div>
         <div class="form-row" id="mark-row" hidden>
@@ -482,15 +480,13 @@ svg text{fill:var(--muted);font-family:var(--body);font-size:11px}
     $('print-new').textContent = 'Imprimer les nouveaux (' + fresh + ')';
   }
   function doPrint(list){
-    var html = '', carnet = $('fmt').value === 'carnet', per = carnet ? 6 : 21;
-    var tw = Math.min(90, Math.max(30, Number($('talon').value) || 50));
-    var COLS = ['#F4A7B9', '#F7B37C', '#C49BD6', '#8FD3B6', '#F3E27A', '#8FC9E8']; // rose, orange, violet, vert, jaune, bleu : on change tous les 10 tickets
+    var html = '', carnet = $('fmt').value === 'carnet', per = carnet ? 15 : 21;
+        var COLS = ['#F4A7B9', '#F7B37C', '#C49BD6', '#4CC5A0', '#F3E27A', '#8FC9E8']; // rose, orange, violet, vert, jaune, bleu : on change tous les 10 tickets
     for (var i = 0; i < list.length; i += per) {
       html += '<div class="sheet' + (carnet ? ' carnet' : '') + ($('cut').checked ? ' cut' : '') + '">' + list.slice(i, i + per).map(function(s){
         var no = 'L' + String(s.seq).padStart(3, '0'), col = COLS[Math.floor((s.seq - 1) / 10) % COLS.length];
-        if (carnet) return '<div class="tk" style="--c:' + col + '"><div class="band" style="left:0"></div><div class="band" style="left:51mm"></div><div class="perf" style="left:' + tw + 'mm"></div>' +
-          '<div class="no" style="left:24mm;top:8mm">' + no + '</div><div class="no" style="right:12mm;top:14mm">' + no + '</div>' +
-          '<div class="info" style="width:' + (tw - 14) + 'mm"><b>' + esc(s.name) + '</b>' + esc(s.tel || '') + '<br>Vendu par ' + esc(s.by || '—') + '<small>HelloAsso ' + esc(s.billet) + ' · ' + s.k + '/' + s.n + '</small></div></div>';
+        if (carnet) return '<div class="tk" style="--c:' + col + '"><div class="band"></div><div class="no">' + no + '</div>' +
+          '<div class="info"><b>' + esc(s.name) + '</b>' + esc(s.tel || '') + '<br>Vendu par ' + esc(s.by || '—') + '<small>HelloAsso ' + esc(s.billet) + ' · ' + s.k + '/' + s.n + '</small></div></div>';
         return '<div class="stub"><div class="t"><span>Tombola de Noël · en ligne</span><span>' + s.k + '/' + s.n + '</span></div>' +
           '<div class="nm">' + esc(s.name) + '</div><div class="ph">' + esc(s.tel || '—') + '</div>' +
           '<div class="by">Vendu par : ' + esc(s.by || '—') + '</div><div class="ref"><span>N° ' + no + ' · HelloAsso ' + esc(s.billet) + '</span></div></div>';
@@ -501,7 +497,7 @@ svg text{fill:var(--muted);font-family:var(--body);font-size:11px}
     window.print();
     $('mark-row').hidden = !lastPrint.length;
   }
-  $('fmt').addEventListener('change', function(){ $('talon-wrap').hidden = this.value !== 'carnet'; renderStubs(); });
+  $('fmt').addEventListener('change', renderStubs);
   $('print-new').addEventListener('click', function(){ doPrint(stubsFor(true)); });
   $('print-all').addEventListener('click', function(){ doPrint(stubsFor(false)); });
   $('mark').addEventListener('click', async function(){
