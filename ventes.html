@@ -277,7 +277,7 @@ svg text{fill:var(--muted);font-family:var(--body);font-size:11px}
     names.forEach(function(n){ if (!(n in cnt)) { cnt[n] = 0; order.push(n); } cnt[n]++; });
     function find(n){ while (par[n] !== n) n = par[n] = par[par[n]]; return n; }
     function join(a, b){ a = find(a); b = find(b); if (a !== b) par[b] = a; }
-    var real = order.filter(function(n){ return n !== 'Non renseigné' && !isAlias(n); });
+    var real = order.filter(function(n){ return n !== 'Non renseigné'; });
     real.forEach(function(n){ par[n] = n; });
     // 1) mêmes lettres (ordre des mots, espaces, accents, orthographe proche) → même vendeur
     var byKey = {};
