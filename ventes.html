@@ -94,7 +94,10 @@ svg text{fill:var(--muted);font-family:var(--body);font-size:11px}
   .stub .ref{font-size:7pt;font-weight:700;color:#444;display:flex;justify-content:space-between}
   /* Talon seul, comme le talon des carnets Exacompta : 55 × 66 mm, 15 par A4 paysage (5 × 3) */
   @page carnet{size:A4 landscape;margin:0}
-  .sheet.carnet{page:carnet;width:297mm;height:210mm;padding:6mm 11mm 0;grid-template-columns:repeat(5,55mm);grid-auto-rows:66mm;column-gap:0}
+  .sheet.carnet{page:carnet;width:297mm;height:210mm;padding:6mm 11mm 0;grid-template-columns:repeat(5,55mm);grid-auto-rows:66mm;column-gap:0;position:relative}
+  /* Règle de contrôle : si l'impression est à la bonne échelle, ce trait mesure exactement 10 cm */
+  .calib{position:absolute;left:11mm;bottom:1.2mm;display:flex;align-items:center;gap:3mm;font-family:'Nunito',Arial,sans-serif;font-size:6.5pt;font-weight:700;color:#555}
+  .calib i{display:block;width:100mm;height:2mm;box-sizing:border-box;border:0.3mm solid #000;border-top:0;background:repeating-linear-gradient(90deg,#000 0 0.3mm,transparent 0.3mm 10mm)}
   /* Copie du talon : marge blanche de 5 mm (agrafe), bande de couleur de 10 mm, numéro gris en haut */
   .tk{box-sizing:border-box;position:relative;width:55mm;height:66mm;background:#fff;color:#000;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .cut .tk{outline:0.2mm dashed #bbb;outline-offset:-0.1mm}
@@ -490,7 +493,7 @@ svg text{fill:var(--muted);font-family:var(--body);font-size:11px}
         return '<div class="stub"><div class="t"><span>Tombola de Noël · en ligne</span><span>' + s.k + '/' + s.n + '</span></div>' +
           '<div class="nm">' + esc(s.name) + '</div><div class="ph">' + esc(s.tel || '—') + '</div>' +
           '<div class="by">Vendu par : ' + esc(s.by || '—') + '</div><div class="ref"><span>N° ' + no + ' · HelloAsso ' + esc(s.billet) + '</span></div></div>';
-      }).join('') + '</div>';
+      }).join('') + (carnet ? '<div class="calib"><i></i>Ce trait doit mesurer exactement 10 cm : sinon, imprimez en « Taille réelle / 100 % »</div>' : '') + '</div>';
     }
     $('print-area').innerHTML = html;
     lastPrint = list.map(function(s){ return s.billet; }).filter(function(v, i, a){ return a.indexOf(v) === i; });
