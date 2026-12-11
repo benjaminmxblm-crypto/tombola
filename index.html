@@ -110,6 +110,9 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 .cell small{font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .count p{margin:12px 0 0;font-weight:700;color:var(--muted)}
 .count p strong{color:var(--ink)}
+.fb-follow{display:inline-flex;align-items:center;gap:10px;margin-top:16px;min-height:48px;padding:10px 22px;border-radius:999px;background:#1877F2;color:#FFFFFF;font-weight:800;font-size:17px;text-decoration:none;box-shadow:0 5px 0 #0E4FA8}
+.fb-follow:hover{transform:translateY(-2px)}
+.fb-follow svg{width:20px;height:20px}
 
 /* Sections */
 section{position:relative;z-index:1;padding-block:56px}
@@ -475,7 +478,8 @@ html.intro .hero .purpose{animation:riseIn .7s .7s ease-out both}
         <div class="cell"><b id="m">--</b><small>min</small></div>
         <div class="cell"><b id="s">--</b><small>sec</small></div>
       </div>
-      <p id="count-note">Tirage le <strong>mardi 15 décembre à 18h30</strong>, à la salle des fêtes de Renneville</p>
+      <p id="count-note">Tirage le <strong>mardi 15 décembre vers 18h30</strong>, juste après le spectacle de Noël de l'école</p>
+      <a class="fb-follow" href="https://www.facebook.com/share/19ukvGzFUR/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1h2.4V2.1L14 2c-3.6 0-4.4 2.7-4.4 4.4v2.1H7.4v3.8h2.2V22h4.4v-9.7h3l.4-3.8z"/></svg>Suivre le tirage sur Facebook</a>
     </div>
   </div>
 </header>
@@ -730,7 +734,7 @@ html.intro .hero .purpose{animation:riseIn .7s .7s ease-out both}
       <div class="faq">
         <details><summary>Je ne serai pas là au tirage, est-ce que je peux gagner ?</summary><p>Oui, bien sûr ! Les gagnants absents sont contactés par téléphone ou par e-mail dans les 7 jours, avec les coordonnées laissées à l'achat. Vous avez ensuite 30 jours pour récupérer votre lot.</p></details>
         <details><summary>À quoi va servir l'argent ?</summary><p>Les bénéfices de la tombola financent en priorité le voyage scolaire des enfants de l'école de Renneville, puis les autres projets de l'année : sorties, activités et matériel. Les lots sont tous offerts par nos partenaires : chaque euro collecté va aux enfants.</p></details>
-        <details><summary>Où voir les résultats ?</summary><p>Les numéros gagnants sont annoncés au tirage le mardi 15 décembre à 18h30, puis publiés sur ce site et sur la page Facebook de l'association.</p></details>
+        <details><summary>Où voir les résultats ?</summary><p>Le tirage a lieu le mardi 15 décembre, juste après le spectacle de Noël de l'école. Les numéros gagnants sont ensuite publiés sur ce site et sur <a href="https://www.facebook.com/share/19ukvGzFUR/" target="_blank" rel="noopener">la page Facebook de l'association</a>.</p></details>
       </div>
     </div>
   </section>
@@ -750,8 +754,8 @@ html.intro .hero .purpose{animation:riseIn .7s .7s ease-out both}
 
 <footer class="foot">
   <div class="wrap">
-    <h2>Tirage mardi 15 décembre à 18h30</h2>
-    <p class="place">Salle des fêtes de Renneville, pendant la fête de fin d'année de l'école</p>
+    <h2>Tirage mardi 15 décembre</h2>
+    <p class="place">Juste après le spectacle de Noël de l'école. Résultats sur ce site et sur <a href="https://www.facebook.com/share/19ukvGzFUR/" target="_blank" rel="noopener" style="color:#FFFFFF;font-weight:800">notre page Facebook</a>.</p>
     <span class="pill">Ventes terminées · 1 483 tickets vendus, merci !</span>
     <div class="contact">
       <span>E-mail : <b>lesptitsrennevillois@gmail.com</b></span>
@@ -780,7 +784,7 @@ html.intro .hero .purpose{animation:riseIn .7s .7s ease-out both}
     if(left === 0){
       document.getElementById('count-title').textContent = "C'est l'heure du tirage !";
       document.getElementById('cells').hidden = true;
-      document.getElementById('count-note').innerHTML = 'Les numéros gagnants seront publiés ici et sur la page Facebook de l\'association.';
+      document.getElementById('count-note').innerHTML = 'Les numéros gagnants seront publiés ici et sur <a href="https://www.facebook.com/share/19ukvGzFUR/" target="_blank" rel="noopener">la page Facebook de l\'association</a>.';
       return;
     }
     var t = Math.floor(left/1000);
