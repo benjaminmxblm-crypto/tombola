@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="La tombola de Noël des P'tits Rennevillois est terminée : 1 483 tickets vendus, merci ! Tirage le mardi 15 décembre à 18h30.">
+<meta name="description" content="Résultats de la tombola de Noël des P'tits Rennevillois : découvrez les gagnants ! 1 483 tickets vendus, merci à tous.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tombola-ptits-rennevillois.vercel.app/">
 <meta property="og:title" content="Grande tombola de Noël des P'tits Rennevillois">
-<meta property="og:description" content="Merci ! 1 483 tickets vendus pour la tombola de Noël de l'école de Renneville. Tirage le mardi 15 décembre à 18h30.">
+<meta property="og:description" content="Les gagnants de la tombola de Noël de l'école de Renneville sont connus ! Merci pour les 1 483 tickets vendus.">
 <meta property="og:image" content="https://tombola-ptits-rennevillois.vercel.app/img/partage.jpg?v=6">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -422,6 +422,39 @@ html.intro .hero .purpose{animation:riseIn .7s .7s ease-out both}
 .why li{background:#FFFFFF;border-color:#F6CADB;color:#2A1B26}
 .why li.star-item{background:#FFFFFF;border-color:#F6CADB;color:#2A1B26}
 
+/* Gagnants */
+.win-btn{margin-top:26px}
+.mega-odds{color:#FFD84D;text-decoration:underline;text-underline-offset:4px}
+#gagnants{padding-top:30px}
+.win-tops{list-style:none;margin:0 0 34px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.win-top{position:relative;display:flex;flex-direction:column;gap:6px;padding:20px 18px 18px;border-radius:22px;color:#1B1B3A;background:#FFF6DA;border:3px solid #F2B705;overflow:hidden}
+.win-top.mega{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:18px;row-gap:4px;padding:26px 30px;color:#FFFFFF;border:3px solid #FF2D3D;
+  background:radial-gradient(circle at 15% 30%,rgba(0,195,227,.35),transparent 45%),radial-gradient(circle at 85% 75%,rgba(255,69,84,.38),transparent 45%),linear-gradient(135deg,#0B0E2E,#1A1450 55%,#0B0E2E);box-shadow:0 0 18px rgba(255,45,61,.6)}
+.win-top.silver{background:#F1F3FA;border-color:#B9C0D8}.win-top.bronze{background:#FBEEE4;border-color:#D9A27A}
+.wt-rank{font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8E1B1B}
+.win-top.mega .wt-rank{flex-basis:100%;color:#FFD84D}
+.wt-lot{font-weight:800;font-size:16px;line-height:1.25}
+.win-top.mega .wt-lot{font-family:var(--display);font-size:clamp(30px,4.6vw,44px);line-height:1}
+.wt-name{font-family:var(--display);font-weight:800;font-size:28px;line-height:1;color:#C62828;margin-top:auto;padding-top:6px}
+.win-top.mega .wt-name{font-size:clamp(30px,4.6vw,44px);color:#FFD84D;margin-top:0;padding-top:0}
+.win-top.mega .wt-name::before{content:"→ ";color:#FFFFFF}
+.wt-no{font-size:12px;font-weight:700;color:#6B6E8E}.win-top.mega .wt-no{flex-basis:100%;color:#B9BEE0}
+.win-sub{font-family:var(--display);font-weight:800;font-size:26px;color:var(--blue-ink);margin:0 0 12px;text-align:center}
+.win-list{list-style:none;margin:0 0 30px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+.win-list li{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:12px;padding:10px 14px 10px 10px;background:var(--card);border:2px solid var(--line);border-radius:16px}
+.wl-no{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--chip);color:var(--blue-ink);font-family:var(--display);font-weight:800;font-size:18px}
+.wl-no.cons{background:#F2B705;color:#1B1B3A}
+.wl-lot{font-weight:700;font-size:15px;line-height:1.3;color:var(--muted)}
+.wl-lot small{display:block;font-size:12px;font-weight:800;color:var(--blue-ink);text-transform:uppercase;letter-spacing:.08em}
+.wl-name{font-weight:800;font-size:16px;color:var(--ink);text-align:right;white-space:nowrap}
+@media (max-width:760px){
+  .win-tops{grid-template-columns:1fr;gap:10px}.win-top.mega{padding:22px 20px}
+  .win-top{padding:16px 16px}.wt-name{font-size:24px}
+  .win-list{grid-template-columns:1fr}
+  .win-list li{grid-template-columns:34px 1fr;gap:4px 10px}.wl-no{width:34px;height:34px;font-size:16px;grid-row:span 2}
+  .wl-name{text-align:left;white-space:normal}
+}
+
 /* Partenaires */
 .partners{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;list-style:none;margin:0;padding:0}
 .partners li{padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:15px}
@@ -465,26 +498,31 @@ html.intro .hero .purpose{animation:riseIn .7s .7s ease-out both}
 <header class="hero">
   <div class="baubles tree" aria-hidden="true"><svg viewBox="0 0 960 700" preserveAspectRatio="xMidYMin meet"><rect x="452" y="590" width="56" height="60" rx="6" fill="#E8D5C4"/><path d="M480 360 L930 610 Q880 588 830 610 Q780 588 730 610 Q680 588 630 610 Q580 588 530 610 Q480 588 430 610 Q380 588 330 610 Q280 588 230 610 Q180 588 130 610 Q80 588 30 610 Z" fill="#DDF0E6" stroke="#C3E3D2" stroke-width="3" stroke-linejoin="round"/><path d="M480 240 L830 470 Q780 448 730 470 Q680 448 630 470 Q580 448 530 470 Q480 448 430 470 Q380 448 330 470 Q280 448 230 470 Q180 448 130 470 Z" fill="#DDF0E6" stroke="#C3E3D2" stroke-width="3" stroke-linejoin="round"/><path d="M480 130 L730 330 Q680 308 630 330 Q580 308 530 330 Q480 308 430 330 Q380 308 330 330 Q280 308 230 330 Z" fill="#DDF0E6" stroke="#C3E3D2" stroke-width="3" stroke-linejoin="round"/><path d="M480 50 L630 200 Q580 178 530 200 Q480 178 430 200 Q380 178 330 200 Z" fill="#DDF0E6" stroke="#C3E3D2" stroke-width="3" stroke-linejoin="round"/><path d="M385 150 Q480 255 655 225" fill="none" stroke="#F4B6CC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/><path d="M305 280 Q480 395 760 365" fill="none" stroke="#F4B6CC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/><path d="M210 410 Q480 535 860 505" fill="none" stroke="#F4B6CC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/><path d="M480 6 l11 23 25 3 -18 17 5 25 -23 -12 -23 12 5 -25 -18 -17 25 -3z" fill="#F2B705" stroke="#E0A200" stroke-width="2" stroke-linejoin="round"/></svg><div class="bauble" style="left:23.96%;top:47.14%;--s:32px"><i style="height:16px"></i><b></b><span style="width:32px;height:32px;background:#138F73"></span></div><div class="bauble" style="left:76.04%;top:47.14%;--s:32px"><i style="height:16px"></i><b></b><span style="width:32px;height:32px;background:#D93A3A"></span></div><div class="bauble drop" style="left:13.54%;top:67.15%;--s:36px"><i style="height:16px"></i><b></b><span style="width:36px;height:36px;background:#F2B705"></span></div><div class="bauble" style="left:86.46%;top:67.15%;--s:36px"><i style="height:16px"></i><b></b><span style="width:36px;height:36px;background:#D1306F"></span></div><div class="bauble far" style="left:3.12%;top:87.14%;--s:36px"><i style="height:16px"></i><b></b><span style="width:36px;height:36px;background:#2B3FB8"></span></div><div class="bauble far" style="left:96.88%;top:87.14%;--s:36px"><i style="height:16px"></i><b></b><span style="width:36px;height:36px;background:#138F73"></span></div></div>
   <div class="wrap">
-    <p class="eyebrow">Les ventes sont terminées</p>
+    <p class="eyebrow">Le tirage a eu lieu</p>
     <h1>Grande tombola<br>de Noël</h1>
     <p class="hook thanks">Merci à toutes et à tous !</p>
     <p class="value"><strong>1 483</strong> <span>tickets vendus</span></p>
     <p class="purpose">Votre générosité va aider les enfants de l'école de Renneville à <span>partir en voyage scolaire</span>.</p>
-    <div class="count" role="group" aria-labelledby="count-title">
-      <h2 id="count-title">Tirage dans</h2>
-      <div class="cells" id="cells">
-        <div class="cell"><b id="d">--</b><small>jours</small></div>
-        <div class="cell"><b id="h">--</b><small>heures</small></div>
-        <div class="cell"><b id="m">--</b><small>min</small></div>
-        <div class="cell"><b id="s">--</b><small>sec</small></div>
-      </div>
-      <p id="count-note">Tirage le <strong>mardi 15 décembre vers 18h30</strong>, juste après le spectacle de Noël de l'école</p>
-      <a class="fb-follow" href="https://www.facebook.com/share/19ukvGzFUR/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1h2.4V2.1L14 2c-3.6 0-4.4 2.7-4.4 4.4v2.1H7.4v3.8h2.2V22h4.4v-9.7h3l.4-3.8z"/></svg>Résultats aussi sur Facebook</a>
-    </div>
+    <a class="btn win-btn" href="#gagnants">Voir les gagnants</a>
   </div>
 </header>
 
 <main>
+  <section id="gagnants">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Tirage du mardi 15 décembre</p>
+        <h2>Les gagnants</h2>
+        <p>Bravo à toutes et à tous ! Les gagnants sont contactés par l'association pour récupérer leur lot.</p>
+      </div>
+      <ol class="win-tops"><li class="win-top mega"><span class="wt-rank">Le gros lot</span><span class="wt-lot">Nintendo Switch</span><span class="wt-name">Gauthier</span><span class="wt-no">Lot n° 40</span></li><li class="win-top gold"><span class="wt-rank">2e lot</span><span class="wt-lot">Vol d&#x27;initiation en planeur</span><span class="wt-name">Pouilles</span><span class="wt-no">Lot n° 39</span></li><li class="win-top silver"><span class="wt-rank">3e lot</span><span class="wt-lot">Tablette tactile</span><span class="wt-name">V. Cuadrado</span><span class="wt-no">Lot n° 38</span></li><li class="win-top bronze"><span class="wt-rank">4e lot</span><span class="wt-lot">Machine à café Tassimo</span><span class="wt-name">S. Breil</span><span class="wt-no">Lot n° 37</span></li></ol>
+      <h3 class="win-sub">Tous les autres lots</h3>
+      <ol class="win-list"><li><span class="wl-no">36</span><span class="wl-lot">Lot de 2 coussins Zénitude</span><span class="wl-name">J. Galibert</span></li><li><span class="wl-no">35</span><span class="wl-lot">Lot de 2 coussins Zénitude</span><span class="wl-name">E. Lobo</span></li><li><span class="wl-no">34</span><span class="wl-lot">Pancake party</span><span class="wl-name">M. Marseille</span></li><li><span class="wl-no">33</span><span class="wl-lot">Bon Optic 2000 de 50 € + bon Beauty Success</span><span class="wl-name">M. Calvet</span></li><li><span class="wl-no">32</span><span class="wl-lot">Paire de lunettes JL Optic + librairie Détour Nailloux + Beauty Success</span><span class="wl-name">Lavantes</span></li><li><span class="wl-no">31</span><span class="wl-lot">Bon de 20 € Élixirs d&#x27;Aline + bon Antoine Traiteur</span><span class="wl-name">S. Bencheik</span></li><li><span class="wl-no">30</span><span class="wl-lot">4 places de cinéma Gaumont</span><span class="wl-name">C. Armengaud</span></li><li><span class="wl-no">29</span><span class="wl-lot">4 places de cinéma Gaumont</span><span class="wl-name">M. Galibert</span></li><li><span class="wl-no">28</span><span class="wl-lot">4 places de cinéma Gaumont</span><span class="wl-name">V. Roquefort</span></li><li><span class="wl-no">27</span><span class="wl-lot">Gâteaux au miel coréens + château de Bonrepos + peluche</span><span class="wl-name">Gauthier</span></li><li><span class="wl-no">26</span><span class="wl-lot">Gâteaux au miel coréens + visites de châteaux</span><span class="wl-name">M. Thomassin</span></li><li><span class="wl-no">25</span><span class="wl-lot">Coupe chez Diloy&#x27;s + produits offerts par la pharmacie</span><span class="wl-name">V. Glaziou</span></li><li><span class="wl-no">24</span><span class="wl-lot">Bon hammam + Institut Aloha (10 €) + coupe enfant + Beauty Success</span><span class="wl-name">Lemoal</span></li><li><span class="wl-no">23</span><span class="wl-lot">2 places de rugby Colomiers / Aurillac + K&#x27;ptain Park + ferme aux reptiles</span><span class="wl-name">F. Bonnet</span></li><li><span class="wl-no">22</span><span class="wl-lot">Bon Beauty Success + Sushi Daily</span><span class="wl-name">V. Glaziou</span></li><li><span class="wl-no">21</span><span class="wl-lot">Bon Pizza Toto + Festi&#x27;Douceurs + 2 entrées château de Bonrepos</span><span class="wl-name">J. Boulay</span></li><li><span class="wl-no">20</span><span class="wl-lot">Bon Nathy Déco + Billot de Léon + bloc-notes courses</span><span class="wl-name">L. Gours</span></li><li><span class="wl-no">19</span><span class="wl-lot">Bon L&#x27;Orchidée + bon boulangerie + livre de cuisine</span><span class="wl-name">G. Bouchet</span></li><li><span class="wl-no">18</span><span class="wl-lot">Bon Casa Sylvana + bon Festi&#x27;Douceurs + entrée zoo</span><span class="wl-name">M.C. Mongayard</span></li><li><span class="wl-no">17</span><span class="wl-lot">Square Games : BattleKart + Bomb Squad</span><span class="wl-name">M. Kiried</span></li><li><span class="wl-no">16</span><span class="wl-lot">Square Games : BattleKart + Bomb Squad</span><span class="wl-name">C. Deponte</span></li><li><span class="wl-no">15</span><span class="wl-lot">Bouteille de vin rouge + bon charcuterie Maurel</span><span class="wl-name">V. Julien</span></li><li><span class="wl-no">14</span><span class="wl-lot">Bouteille de vin rouge + bon charcuterie Maurel</span><span class="wl-name">Lili-Rose</span></li><li><span class="wl-no">13</span><span class="wl-lot">2 bons Aquaparc + paintball + parc australien + cirque</span><span class="wl-name">V. Daraux</span></li><li><span class="wl-no">12</span><span class="wl-lot">2 bons Aquaparc + paintball + parc australien + cirque</span><span class="wl-name">Lemoal</span></li><li><span class="wl-no">11</span><span class="wl-lot">1 h de pédalo + 1 h de mini-golf au lac de Saint-Ferréol</span><span class="wl-name">P. Beaumont</span></li><li><span class="wl-no">10</span><span class="wl-lot">Bouteille de vin blanc + bon Gymnasia</span><span class="wl-name">F. Bonnet</span></li><li><span class="wl-no">9</span><span class="wl-lot">Bouteille de vin blanc + bon Gymnasia</span><span class="wl-name">M. Séran</span></li><li><span class="wl-no">8</span><span class="wl-lot">Bouteille de vin rouge + bon Gymnasia</span><span class="wl-name">A. Navarro</span></li><li><span class="wl-no">7</span><span class="wl-lot">Bouteille de vin blanc + bon Gymnasia</span><span class="wl-name">C. Giovagnoli</span></li><li><span class="wl-no">6</span><span class="wl-lot">Bouteille de vin blanc + bon Gymnasia</span><span class="wl-name">D. Navarro</span></li><li><span class="wl-no">5</span><span class="wl-lot">Bouteille de vin blanc + bon Gymnasia</span><span class="wl-name">N. Mari</span></li><li><span class="wl-no">4</span><span class="wl-lot">Bouteille de vin blanc + bon Gymnasia</span><span class="wl-name">S. Lecocq</span></li><li><span class="wl-no">3</span><span class="wl-lot">Bouteille de vin blanc + bon Gymnasia</span><span class="wl-name">Maria Galibert</span></li><li><span class="wl-no">2</span><span class="wl-lot">Bouteille de vin blanc + bon Gymnasia</span><span class="wl-name">Cédric Chambon</span></li><li><span class="wl-no">1</span><span class="wl-lot">Bouteille de vin blanc + bon Gymnasia</span><span class="wl-name">J. Boulay</span></li></ol>
+      <h3 class="win-sub">Lots de consolation</h3>
+      <ul class="win-list cons-list"><li><span class="wl-no cons">★</span><span class="wl-lot">Bon Cultura de 30 €<small>Consolation 1</small></span><span class="wl-name">D. Bencheik</span></li><li><span class="wl-no cons">★</span><span class="wl-lot">Bon Ejea de 20 €<small>Consolation 2</small></span><span class="wl-name">O. Cazals</span></li></ul>
+    </div>
+  </section>
+
   <section id="voyage">
     <div class="wrap">
       <div class="why">
@@ -647,7 +685,7 @@ html.intro .hero .purpose{animation:riseIn .7s .7s ease-out both}
             <li>Mario Kart 8 Deluxe en cartouche, dans la boîte</li>
             <li>Just Dance Decades of Hits en plus (code de téléchargement)</li>
           </ul>
-          <div class="mega-cta"><span class="mega-odds">Qui va la gagner ? Réponse mardi à 18h30 !</span></div>
+          <div class="mega-cta"><a class="mega-odds" href="#gagnants">Gagnée ! Voir qui a remporté la Switch</a></div>
         </div>
       </article>
       <article class="jackpot has-photo">
@@ -732,9 +770,9 @@ html.intro .hero .purpose{animation:riseIn .7s .7s ease-out both}
         <h2>Bon à savoir</h2>
       </div>
       <div class="faq">
-        <details><summary>Je ne serai pas là au tirage, est-ce que je peux gagner ?</summary><p>Oui, bien sûr ! Les gagnants absents sont contactés par téléphone ou par e-mail dans les 7 jours, avec les coordonnées laissées à l'achat. Vous avez ensuite 30 jours pour récupérer votre lot.</p></details>
+        <details><summary>J'ai gagné mais je n'étais pas au tirage ?</summary><p>Pas de souci ! Les gagnants absents sont contactés par téléphone ou par e-mail dans les 7 jours, avec les coordonnées laissées à l'achat. Vous avez ensuite 30 jours pour récupérer votre lot.</p></details>
         <details><summary>À quoi va servir l'argent ?</summary><p>Les bénéfices de la tombola financent en priorité le voyage scolaire des enfants de l'école de Renneville, puis les autres projets de l'année : sorties, activités et matériel. Les lots sont tous offerts par nos partenaires : chaque euro collecté va aux enfants.</p></details>
-        <details><summary>Où voir les résultats ?</summary><p>Le tirage a lieu le mardi 15 décembre, juste après le spectacle de Noël de l'école. Les numéros gagnants sont ensuite publiés sur ce site et sur <a href="https://www.facebook.com/share/19ukvGzFUR/" target="_blank" rel="noopener">la page Facebook de l'association</a>.</p></details>
+        <details><summary>Où voir les résultats ?</summary><p>Juste ici, dans la rubrique <a href="#gagnants">Les gagnants</a>, et sur <a href="https://www.facebook.com/share/19ukvGzFUR/" target="_blank" rel="noopener">la page Facebook de l'association</a>.</p></details>
       </div>
     </div>
   </section>
@@ -754,8 +792,8 @@ html.intro .hero .purpose{animation:riseIn .7s .7s ease-out both}
 
 <footer class="foot">
   <div class="wrap">
-    <h2>Tirage mardi 15 décembre</h2>
-    <p class="place">Juste après le spectacle de Noël de l'école. Résultats sur ce site et sur <a href="https://www.facebook.com/share/19ukvGzFUR/" target="_blank" rel="noopener" style="color:#FFFFFF;font-weight:800">notre page Facebook</a>.</p>
+    <h2>Merci et bravo aux gagnants !</h2>
+    <p class="place">Tirage effectué le mardi 15 décembre. Retrouvez aussi l'association sur <a href="https://www.facebook.com/share/19ukvGzFUR/" target="_blank" rel="noopener" style="color:#FFFFFF;font-weight:800">notre page Facebook</a>.</p>
     <span class="pill">Ventes terminées · 1 483 tickets vendus, merci !</span>
     <div class="contact">
       <span>E-mail : <b>lesptitsrennevillois@gmail.com</b></span>
@@ -774,53 +812,6 @@ html.intro .hero .purpose{animation:riseIn .7s .7s ease-out both}
   </div>
 </footer>
 
-<script>
-(function(){
-  var end = Date.UTC(2026, 11, 15, 17, 30, 0); /* tirage le 15/12/2026 à 18h30, heure de Paris */
-  var el = {d:document.getElementById('d'),h:document.getElementById('h'),m:document.getElementById('m'),s:document.getElementById('s')};
-  function pad(n){return n<10?'0'+n:''+n}
-  function tick(){
-    var left = Math.max(0, end - Date.now());
-    if(left === 0){
-      document.getElementById('count-title').textContent = "C'est l'heure du tirage !";
-      document.getElementById('cells').hidden = true;
-      document.getElementById('count-note').innerHTML = 'Les numéros gagnants seront publiés ici et sur <a href="https://www.facebook.com/share/19ukvGzFUR/" target="_blank" rel="noopener">la page Facebook de l\'association</a>.';
-      return;
-    }
-    var t = Math.floor(left/1000);
-    el.d.textContent = Math.floor(t/86400);
-    el.h.textContent = pad(Math.floor(t%86400/3600));
-    el.m.textContent = pad(Math.floor(t%3600/60));
-    el.s.textContent = pad(t%60);
-    setTimeout(tick, 1000 - (Date.now()%1000));
-  }
-  tick();
-
-  /* Neige */
-  var c = document.getElementById('snow'), x = c.getContext('2d'), flakes = [], W, H, dpr;
-  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function color(){ return getComputedStyle(document.documentElement).getPropertyValue('--flake').trim() || '#B9C2EC'; }
-  function size(){
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = c.clientWidth; H = c.clientHeight;
-    c.width = W*dpr; c.height = H*dpr; x.setTransform(dpr,0,0,dpr,0,0);
-    var n = Math.round(Math.min(70, W*H/16000));
-    flakes = [];
-    for(var i=0;i<n;i++) flakes.push({x:Math.random()*W,y:Math.random()*H,r:1.5+Math.random()*3,v:.3+Math.random()*.7,p:Math.random()*6.28});
-  }
-  function draw(){
-    x.clearRect(0,0,W,H); x.fillStyle = color();
-    for(var i=0;i<flakes.length;i++){
-      var f = flakes[i];
-      if(!still){ f.y += f.v; f.p += .01; f.x += Math.sin(f.p)*.35; if(f.y > H+6){ f.y = -6; f.x = Math.random()*W; } }
-      x.beginPath(); x.arc(f.x,f.y,f.r,0,6.283); x.fill();
-    }
-    if(!still) requestAnimationFrame(draw);
-  }
-  size(); draw();
-  window.addEventListener('resize', function(){ size(); if(still) draw(); });
-})();
-</script>
 
 <script>
 window.addEventListener('message', function(e){
@@ -852,7 +843,7 @@ window.addEventListener('message', function(e){
 <script>
 (function(){
   var URL_ = 'https://tombola-ptits-rennevillois.vercel.app/';
-  var TEXT = "La tombola de Noël des P'tits Rennevillois est terminée : 1 483 tickets vendus, merci à tous ! Tirage le mardi 15 décembre à 18h30.";
+  var TEXT = "Les gagnants de la tombola de Noël des P'tits Rennevillois sont connus ! Merci pour les 1 483 tickets vendus.";
   document.querySelectorAll('[data-share]').forEach(function(el){
     var kind = el.getAttribute('data-share');
     if (kind === 'whatsapp') el.href = 'https://wa.me/?text=' + encodeURIComponent(TEXT + ' ' + URL_ + '?src=whatsapp');
